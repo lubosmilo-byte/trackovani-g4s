@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trackování Plegi / G4S</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .data-box { background: #f4f4f4; padding: 15px; border-radius: 5px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Trackování Plegi / G4S</h1>
+    <p>Zde se budou zobrazovat data z Google Tabulky.</p>
+    
+    <button onclick="nactiData()">Načíst data</button>
+    
+    <div class="data-box" id="vystup">Data zatím nenačtena...</div>
+
+    <script>
+        // Tvoje API adresa z Google Apps Scriptu
+        const API_URL = "https://script.google.com/a/macros/cz.g4s.com/s/AKfycbxB72DhVV0Q538RxLC1uGfMfadTffwAA0Hlso5cGLprxCCA3VXsM9Vyp-DmLbVgptn3Cw/exec";
+
+        function nactiData() {
+            document.getElementById("vystup").innerText = "Načítám...";
+            
+            fetch(API_URL)
+                .then(response => response.json())
+                .then(data => {
+                    // Zobrazíme data v surovém formátu pro kontrolu
+                    document.getElementById("vystup").innerHTML = "<pre>" + JSON.stringify(data, null, 2) + "</pre>";
+                })
+                .catch(error => {
+                    document.getElementById("vystup").innerText = "Došlo k chybě: " + error;
+                });
+        }
+    </script>
+</body>
+</html>
